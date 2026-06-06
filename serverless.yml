@@ -1,0 +1,21 @@
+service: probot-ovyon
+
+provider:
+  name: aws
+  region: us-east-1
+  timeout: 10
+  memorySize: 192
+  lambdaHashingVersion: 20201221
+  stage: ${opt:stage, 'dev'}
+  runtime: nodejs14.x
+
+functions:
+  handleProbot:
+    handler: ./dist/serverless_handler.probot
+    events:
+      - http:
+          path: github_probot_webhook
+          method: post
+    environment:
+      APP_ID: ${env:APP_ID}
+      WEBHOOK_SECRET: ${env:APP_WEBHOOK_SECRET}
